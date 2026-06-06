@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منيو المنتجات</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(to bottom, #f8fbff, #eef5ff);
+            font-family: Tahoma, sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .main-content {
+            flex: 1;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #4f46e5, #2563eb);
+            color: white;
+            padding: 70px 20px;
+            text-align: center;
+        }
+
+        .category-card {
+            cursor: pointer;
+            border: none;
+            border-radius: 25px;
+            overflow: hidden;
+            transition: all .4s ease;
+            background: white;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, .15);
+        }
+
+        .category-img {
+            height: 260px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .product-card {
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: .3s;
+            background: white;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, .12);
+        }
+
+        .product-img {
+            height: 250px;
+            width: 100%;
+            object-fit: contain;
+            background-color: #ffffff;
+            padding: 15px;
+        }
+
+        .btn-success {
+            background: #16a34a;
+            border: none;
+        }
+        
+        .btn-success:hover {
+            background: #15803d;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* تنسيقات الفوتر الجديد */
+        footer {
+            background-color: #1e293b;
+            color: #f8fafc;
+            padding: 30px 0;
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        footer a {
+            color: #22c55e;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: color 0.2s;
+        }
+
+        footer a:hover {
+            color: #4ade80;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-content">
+    <div class="hero">
+        <h1>البيع بالجمبة والقطاعي</h1>
+        
+    </div>
+
+    <div class="container py-5">
+
+        <div id="categories" class="row g-4">
+            <div class="col-md-6">
+                <div class="card category-card shadow overflow-hidden" onclick="showSection('mattresses')">
+                    <img src="images/1.jpg" class="card-img-top category-img" alt="مراتب">
+                    <div class="card-body text-center p-4">
+                        <h3 class="fw-bold text-primary">🛏️ المراتب</h3>
+                        <p class="text-muted mb-0">مقاسات السنقل والدبل</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card category-card shadow overflow-hidden" onclick="showSection('chairs')">
+                    <img src="images/2.jpg" class="card-img-top category-img" alt="كراسي">
+                    <div class="card-body text-center p-4">
+                        <h3 class="fw-bold text-success">🪑 الكراسي</h3>
+                        <p class="text-muted mb-0">الاسعار جملة وقطاعي</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="mattresses" class="hidden mt-5">
+            <button class="btn btn-secondary mb-4" onclick="backHome()">رجوع</button>
+            <h2 class="mb-4 text-center">قسم المراتب</h2>
+            <div class="row g-4" id="mattressesContainer"></div>
+        </div>
+
+        <div id="chairs" class="hidden mt-5">
+            <button class="btn btn-secondary mb-4" onclick="backHome()">رجوع</button>
+            <h2 class="mb-4 text-center">قسم الكراسي</h2>
+            <div class="row g-4" id="chairsContainer"></div>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <p class="mb-2">للتواصل والطلب المباشر عبر الواتساب:</p>
+        <p class="mb-3">
+            <a href="https://wa.me/249924029976" target="_blank">
+                💬 واتساب: 0924029976
+            </a>
+        </p>
+        <hr style="border-color: #475569; max-width: 300px; margin: 15px auto;">
+        <p class="small text-muted mb-0">© 2026 جميع الحقوق محفوظة لـ معرض الأثاث.</p>
+    </div>
+</footer>
+
+<script>
+// كود المراتب مع الربط برقمك الجديد والتعديل للأخضر
+const mattresses = [
+    { name: "مرتبة 90 × 190 ارتفاع 15 سم", price: 470, image: "images/3.jpg" },
+    { name: "مرتبة 100 × 190 ارتفاع 15 سم", price: 600, image: "images/4.jpg" },
+    { name: "مرتبة 120 × 190 ارتفاع 15 سم", price: 700, image: "images/5.jpg" },
+    { name: "مرتبة 120 × 200 ارتفاع 20 سم", price: 930, image: "images/4.jpg" },
+    { name: "مرتبة 100 × 200 ارتفاع 20 سم", price: 830, image: "images/3.jpg" },
+    { name: "مرتبة 180 × 200 مقاس الدبل", price: 840, image: "images/d.jpg" }
+];
+
+document.getElementById("mattressesContainer").innerHTML = mattresses.map(item => `
+    <div class="col-lg-4 col-md-6">
+        <div class="card product-card shadow h-100">
+            <img src="${item.image}" class="card-img-top product-img" alt="${item.name}">
+            <div class="card-body text-center">
+                <h5 class="fw-bold mb-3">${item.name}</h5>
+                <h3 class="text-primary fw-bold mb-3">${item.price} ج.س</h3>
+                <a href="https://wa.me/249924029976?text=السلام عليكم، أريد طلب: ${item.name} بسعر ${item.price} ج.س" target="_blank" class="btn btn-success w-100">اطلب الآن</a>
+            </div>
+        </div>
+    </div>
+`).join('');
+
+// كود الكراسي مع الربط برقمك الجديد
+const chairs = [
+    { price: "380", image: "images/c1.jpg" },
+    { price: "380", image: "images/22.jpg" },
+    { price: "600", image: "images/c2.jpg" },
+    { price: "600", image: "images/c3.jpg" },
+    { price: "600", image: "images/c4.jpg" },
+    { price: "350", image: "images/x1.jpg" },
+    { price: "350", image: "images/x2.jpg" },
+    { price: "300", image: "images/y1.jpg" },
+    { price: "300", image: "images/y2.jpg" }
+];
+
+document.getElementById("chairsContainer").innerHTML = chairs.map(item => `
+    <div class="col-lg-4 col-md-6">
+        <div class="card product-card shadow h-100">
+            <img src="${item.image}" class="card-img-top product-img" alt="كرسي">
+            <div class="card-body text-center">
+                <h3 class="text-success fw-bold mb-3">${item.price} ج.س</h3>
+                <a href="https://wa.me/249924029976?text=السلام عليكم، أريد طلب كرسي بسعر ${item.price} ج.س" target="_blank" class="btn btn-success w-100">اطلب الآن</a>
+            </div>
+        </div>
+    </div>
+`).join('');
+
+function showSection(section){
+    document.getElementById("categories").style.display = "none";
+    document.getElementById(section).style.display = "block";
+    window.scrollTo({ top: 0, behavior: 'smooth' }); // صعود لأعلى الصفحة بسلاسة عند دخول القسم
+}
+
+function backHome(){
+    document.getElementById("categories").style.display = "flex";
+    document.getElementById("mattresses").style.display = "none";
+    document.getElementById("chairs").style.display = "none";
+}
+</script>
+
+</body>
+</html>
